@@ -1,0 +1,72 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─────────────────────────────── */
+:root {
+  --lime:        #D4FF00;
+  --lime-hover:  #C2EB00;
+  --pink:        #D81B60;
+  --pink-light:  #FCE4EC;
+  --dark:        #0F172A;
+  --darker:      #020617;
+}
+
+/* ─── Base ──────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--lime);
+  color: var(--dark);
+}
+
+/* ─── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar         { width: 5px; height: 5px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   { background: #CBD5E1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ─── Chart Grid Background ─────────────────────── */
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgba(226,232,240,0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226,232,240,0.45) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* ─── Workflow Dashed Line ──────────────────────── */
+.workflow-line {
+  background: linear-gradient(90deg, #334155 50%, transparent 50%);
+  background-size: 8px 1px;
+}
+
+/* ─── Scan Line Animation ───────────────────────── */
+@keyframes scan-line {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.animate-scan-line {
+  animation: scan-line 2s linear infinite;
+}
+
+/* ─── AI Node Ping ──────────────────────────────── */
+@keyframes node-ping {
+  0%   { transform: scale(1);   opacity: 0.15; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.animate-node-ping {
+  animation: node-ping 1s ease-out infinite;
+}
+
+/* ─── Risk Colors ───────────────────────────────── */
+.risk-high { color: #dc2626; font-weight: 700; }
+.risk-med  { color: #d97706; font-weight: 700; }
+.risk-low  { color: #16a34a; font-weight: 700; }
